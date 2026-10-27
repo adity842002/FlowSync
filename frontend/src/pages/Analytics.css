@@ -1,0 +1,869 @@
+/* =====================================================
+   ANALYTICS PAGE - FLOWSYNC THEME
+===================================================== */
+
+.analytics-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px;
+  color: #f1f5ff;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.analytics-page *,
+.analytics-page *::before,
+.analytics-page *::after {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.analytics-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.analytics-eyebrow {
+  margin: 0 0 7px;
+  color: #8998ff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+
+.analytics-page-header h1 {
+  margin: 0;
+  color: #f1f5ff;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.analytics-page-subtitle {
+  margin: 8px 0 0;
+  color: #8998b5;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.analytics-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid #2b364c;
+  border-radius: 10px;
+  background: #101827;
+  color: #c4cee1;
+  font-size: 13px;
+}
+
+.analytics-user-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.analytics-navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 28px;
+  padding: 10px;
+  border: 1px solid #2b364c;
+  border-radius: 10px;
+  background: #101827;
+}
+
+.analytics-navigation a {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #8998b5;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.analytics-navigation a:hover {
+  background: #182238;
+  color: #f1f5ff;
+}
+
+.analytics-navigation a.analytics-navigation-active {
+  background: #22294a;
+  border-color: #414b80;
+  color: #aab4ff;
+}
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+
+.analytics-section {
+  margin-bottom: 30px;
+}
+
+.analytics-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.analytics-section-heading h2 {
+  margin: 0;
+  color: #f1f5ff;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.analytics-section-heading p {
+  margin: 6px 0 0;
+  color: #8998b5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   KPI CARDS
+===================================================== */
+
+.analytics-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.analytics-metric-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #2b364c;
+  border-radius: 10px;
+  background: #101827;
+  transition: border-color 0.2s ease;
+}
+
+.analytics-metric-card:hover {
+  border-color: #485578;
+}
+
+.analytics-metric-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #8998b5;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.analytics-metric-value {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #f1f5ff;
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 700;
+}
+
+.analytics-metric-detail {
+  display: block;
+  margin-top: 9px;
+  color: #77849d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   CHART GRID
+===================================================== */
+
+.analytics-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.analytics-trends-grid {
+  margin-bottom: 10px;
+}
+
+.analytics-chart-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #2b364c;
+  border-radius: 10px;
+  background: #101827;
+}
+
+.analytics-chart-wide {
+  grid-column: 1 / -1;
+}
+
+.analytics-chart-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.analytics-chart-heading h2 {
+  margin: 0;
+  color: #f1f5ff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.analytics-chart-heading p {
+  margin: 6px 0 0;
+  color: #8998b5;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.analytics-chart-area {
+  width: 100%;
+  height: 280px;
+  min-height: 240px;
+}
+
+.analytics-pie-area {
+  height: 290px;
+}
+
+.analytics-empty-chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #8998b5;
+  font-size: 13px;
+}
+
+.analytics-data-note {
+  margin: 12px 0 0;
+  color: #8998b5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   SALES FUNNEL ANALYSIS
+===================================================== */
+
+.sales-funnel-card {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #2b364c;
+  border-radius: 10px;
+  background: #101827;
+  color: #f1f5ff;
+}
+
+.sales-funnel-header {
+  margin-bottom: 22px;
+}
+
+.sales-funnel-header h2 {
+  margin: 0 0 8px;
+  color: #f1f5ff;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sales-funnel-header p {
+  margin: 0;
+  color: #8998b5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Funnel summary cards */
+
+.sales-funnel-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.funnel-summary-item {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #2b364c;
+  border-radius: 9px;
+  background: #121c2d;
+}
+
+.funnel-summary-item span {
+  display: block;
+  margin-bottom: 10px;
+  color: #8998b5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.funnel-summary-item strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #f1f5ff;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Funnel stages */
+
+.sales-funnel-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.funnel-stages,
+.funnel-outcomes {
+  min-width: 0;
+}
+
+.funnel-stages h3,
+.funnel-outcomes h3 {
+  margin: 0 0 20px;
+  color: #f1f5ff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.funnel-stage-row {
+  margin-bottom: 20px;
+}
+
+.funnel-stage-row:last-child {
+  margin-bottom: 0;
+}
+
+.funnel-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  color: #e1e8f7;
+  font-size: 13px;
+}
+
+.funnel-stage-numbers {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.funnel-stage-numbers strong {
+  color: #f1f5ff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.funnel-stage-numbers span {
+  min-width: 48px;
+  color: #8998b5;
+  font-size: 12px;
+  text-align: right;
+}
+
+.funnel-bar-background {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #182238;
+}
+
+.funnel-bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: #7286ff;
+  transition: width 0.3s ease;
+}
+
+/* Funnel outcomes */
+
+.funnel-outcomes {
+  padding-left: 26px;
+  border-left: 1px solid #2b364c;
+}
+
+.funnel-outcome-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: #e1e8f7;
+  font-size: 14px;
+}
+
+.funnel-outcome-row > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.funnel-outcome-row strong {
+  color: #f1f5ff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.outcome-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.won-dot {
+  background: #39b980;
+}
+
+.lost-dot {
+  background: #e47777;
+}
+
+.funnel-outcome-divider {
+  margin: 22px 0;
+  border-top: 1px solid #2b364c;
+}
+
+.funnel-win-rate {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.funnel-win-rate span {
+  color: #8998b5;
+  font-size: 13px;
+}
+
+.funnel-win-rate strong {
+  color: #f1f5ff;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.funnel-note {
+  margin: 14px 0 0;
+  color: #8998b5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.funnel-footer-note {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #2b364c;
+  color: #8998b5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   EMPLOYEE PIPELINE TABLE
+===================================================== */
+
+.analytics-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #2b364c;
+  border-radius: 10px;
+  background: #101827;
+}
+
+.analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.analytics-table th,
+.analytics-table td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #2b364c;
+  font-size: 12px;
+  text-align: left;
+}
+
+.analytics-table th {
+  background: #182238;
+  color: #aab5cb;
+  font-weight: 600;
+}
+
+.analytics-table td {
+  color: #e1e8f7;
+}
+
+.analytics-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.analytics-table tbody tr:hover {
+  background: #141f32;
+}
+
+.analytics-table-email {
+  display: block;
+  margin-top: 4px;
+  color: #8998b5;
+  font-size: 11px;
+}
+
+.analytics-empty-table {
+  padding: 24px !important;
+  color: #8998b5 !important;
+  text-align: center !important;
+}
+
+/* =====================================================
+   LOADING AND ERROR STATES
+===================================================== */
+
+.analytics-status-card {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 24px;
+  border: 1px solid #2b364c;
+  border-radius: 10px;
+  background: #101827;
+  color: #f1f5ff;
+  text-align: center;
+}
+
+.analytics-status-card h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.analytics-status-card p {
+  color: #8998b5;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.analytics-error {
+  border-color: #713746;
+}
+
+.analytics-retry-button {
+  margin-top: 8px;
+  padding: 10px 16px;
+  border: 1px solid #7286ff;
+  border-radius: 7px;
+  background: #22294a;
+  color: #f1f5ff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.analytics-retry-button:hover {
+  background: #303963;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 1100px) {
+  .analytics-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sales-funnel-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .analytics-page {
+    padding: 20px 15px;
+  }
+
+  .analytics-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .analytics-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-chart-wide {
+    grid-column: auto;
+  }
+
+  .analytics-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sales-funnel-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .funnel-outcomes {
+    padding-top: 24px;
+    padding-left: 0;
+    border-top: 1px solid #2b364c;
+    border-left: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .analytics-page {
+    padding: 16px 11px;
+  }
+
+  .analytics-page-header h1 {
+    font-size: 24px;
+  }
+
+  .analytics-navigation {
+    gap: 4px;
+    padding: 7px;
+  }
+
+  .analytics-navigation a {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+
+  .analytics-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-metric-card,
+  .analytics-chart-card {
+    padding: 15px;
+  }
+
+  .analytics-chart-area {
+    height: 250px;
+  }
+
+  .sales-funnel-card {
+    padding: 16px;
+  }
+
+  .sales-funnel-summary {
+    gap: 10px;
+  }
+
+  .funnel-summary-item {
+    padding: 12px;
+  }
+
+  .funnel-summary-item strong {
+    font-size: 21px;
+  }
+
+  .funnel-stage-top {
+    font-size: 12px;
+  }
+
+  .funnel-stage-numbers {
+    gap: 10px;
+  }
+}
+/* =====================================================
+   FEATURE 5: TOP CLIENTS & OPPORTUNITY INSIGHTS
+===================================================== */
+
+.analytics-insights-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.analytics-insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.analytics-client-row,
+.analytics-opportunity-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid #263449;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.analytics-insight-rank {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(96, 165, 250, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  color: #93c5fd;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.analytics-insight-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.analytics-insight-main > strong {
+  color: #e5edf8;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.analytics-insight-note {
+  color: #9fb0c8;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.analytics-insight-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+  color: #6ee7b7;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.analytics-insight-value > span {
+  color: #9fb0c8;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.analytics-opportunity-stage {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 5px 9px;
+  margin-top: 3px;
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  border-radius: 6px;
+  background: rgba(129, 140, 248, 0.12);
+  color: #c7d2fe;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .analytics-insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .analytics-client-row,
+  .analytics-opportunity-row {
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .analytics-insight-rank {
+    width: 28px;
+    height: 28px;
+  }
+
+  .analytics-insight-value {
+    font-size: 12px;
+  }
+
+  .analytics-insight-value > span {
+    font-size: 9px;
+  }
+}
+
+/* CSV EXPORT BUTTON */
+
+.analytics-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.analytics-export-button {
+  padding: 11px 18px;
+  border: 1px solid #34d399;
+  border-radius: 9px;
+  background: #34d399;
+  color: #071a14;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.analytics-export-button:hover {
+  background: #6ee7b7;
+}
+
+.analytics-export-button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .analytics-header-actions {
+    justify-content: flex-start;
+  }
+
+  .analytics-export-button {
+    width: 100%;
+  }
+}

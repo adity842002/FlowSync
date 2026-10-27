@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EMPLOYEE
+}
+
+enum DealStage {
+  LEAD
+  INTERESTED
+  MEETING
+  PROPOSAL
+  NEGOTIATION
+  WON
+  LOST
+}
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+
+  users      User[]
+  clients    Client[]
+  contacts   Contact[]
+  deals      Deal[]
+  activities Activity[]
+}
+
+model User {
+  id             String @id @default(cuid())
+  name           String
+  email          String @unique
+  password       String
+  role           Role   @default(ADMIN)
+  organizationId String
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  deals        Deal[]       @relation("CreatedDeals")
+  activities   Activity[]
+
+  createdAt DateTime @default(now())
+
+  @@index([organizationId])
+}
+
+model Client {
+  id             String  @id @default(cuid())
+  name           String
+  company        String
+  email          String
+  phone          String?
+  address        String?
+  organizationId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  contacts     Contact[]
+  deals        Deal[]
+
+  @@index([organizationId])
+}
+
+model Contact {
+  id             String  @id @default(cuid())
+  name           String
+  email          String
+  phone          String?
+  designation    String?
+  clientId       String
+  organizationId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@index([organizationId])
+}
+
+model Deal {
+  id             String    @id @default(cuid())
+  title          String
+  value          Float     @default(0)
+  stage          DealStage @default(LEAD)
+  expectedClose  DateTime?
+  clientId       String
+  organizationId String
+  createdById    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  createdBy User? @relation("CreatedDeals", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([organizationId])
+  @@index([clientId])
+  @@index([createdById])
+}
+
+model Activity {
+  id             String   @id @default(cuid())
+  action         String
+  entityType     String
+  entityId       String?
+  description    String
+  organizationId String
+  userId         String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId])
+  @@index([userId])
+  @@index([createdAt])
+}

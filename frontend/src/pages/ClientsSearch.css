@@ -1,0 +1,143 @@
+/* =====================================
+   CLIENT SEARCH BAR
+===================================== */
+
+.client-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 22px 0;
+  box-sizing: border-box;
+}
+
+/* SEARCH INPUT CONTAINER */
+
+.client-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+/* SEARCH ICON */
+
+.client-search-icon {
+  position: absolute;
+  left: 15px;
+  color: #8998b5;
+  font-size: 21px;
+  transform: rotate(-35deg);
+  pointer-events: none;
+}
+
+/* SEARCH INPUT */
+
+.client-search-input {
+  width: 100%;
+  height: 46px;
+  box-sizing: border-box;
+  padding: 0 15px 0 44px;
+
+  background: #101827;
+  color: #f1f5ff;
+
+  border: 1px solid #2b364c;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-family: inherit;
+
+  outline: none;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease,
+              background 0.2s ease;
+}
+
+.client-search-input::placeholder {
+  color: #77849d;
+}
+
+.client-search-input:focus {
+  background: #121c2d;
+  border-color: #7286ff;
+  box-shadow: 0 0 0 3px rgba(114, 134, 255, 0.12);
+}
+
+/* CLEAR BUTTON */
+
+.client-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+  padding: 0 16px;
+
+  color: #c4cee1;
+  background: #182238;
+
+  border: 1px solid #34415b;
+  border-radius: 9px;
+
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: background 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.client-search-clear:hover {
+  background: #24314a;
+  border-color: #62749b;
+  color: #ffffff;
+}
+
+.client-search-clear:focus-visible {
+  outline: 2px solid #7286ff;
+  outline-offset: 3px;
+}
+
+/* SEARCH RESULTS EMPTY STATE */
+
+.employee-empty .client-search-clear {
+  margin-top: 15px;
+}
+
+/* DISABLED STATE */
+
+.client-search-input:disabled,
+.client-search-clear:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  .client-search-bar {
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .client-search-input {
+    height: 43px;
+    font-size: 12px;
+    padding-left: 39px;
+  }
+
+  .client-search-icon {
+    left: 12px;
+  }
+
+  .client-search-clear {
+    min-height: 40px;
+    padding: 0 11px;
+  }
+}

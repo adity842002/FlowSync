@@ -1,0 +1,526 @@
+
+/* =========================================
+   FLOWSYNC RESPONSIVE DESIGN
+   Shared across all application pages
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.dashboard,
+.employees-page,
+.sales-page,
+.activities-page,
+.analytics-layout {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.dashboard-main,
+.sales-main,
+.activities-main,
+.analytics-main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dashboard-content,
+.contacts-content,
+.sales-directory,
+.activities-card,
+.analytics-panel,
+.employee-form-card,
+.employee-list-card {
+  min-width: 0;
+}
+
+/* =========================================
+   TABLE RESPONSIVENESS
+========================================= */
+
+.employee-table-wrapper,
+.contacts-table-wrapper,
+.sales-table-wrapper,
+.analytics-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.employee-table,
+.contacts-table,
+.sales-table,
+.analytics-table {
+  border-collapse: collapse;
+}
+
+.employee-table,
+.contacts-table,
+.sales-table,
+.analytics-table {
+  min-width: 600px;
+}
+
+/* =========================================
+   FORM RESPONSIVENESS
+========================================= */
+
+.employee-form-card input,
+.employee-form-card select,
+.employee-form-card textarea,
+.contacts-field input,
+.contacts-field select,
+.contacts-field textarea,
+.sales-form-field input,
+.sales-form-field select,
+.sales-form-field textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.employee-form-card form,
+.contacts-form,
+.sales-form {
+  min-width: 0;
+}
+
+.contacts-form-grid,
+.sales-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.contacts-field-full,
+.sales-form-actions {
+  grid-column: 1 / -1;
+}
+
+.employee-actions,
+.contact-actions,
+.sales-deal-actions,
+.sales-form-actions,
+.contacts-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
+
+.dashboard-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.employee-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+/* =========================================
+   SALES PIPELINE
+========================================= */
+
+.sales-pipeline {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sales-column,
+.sales-deal-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sales-deal-card input,
+.sales-deal-card select {
+  max-width: 100%;
+}
+
+.sales-header,
+.activities-header,
+.analytics-header {
+  min-width: 0;
+}
+
+.sales-header > *,
+.activities-header > *,
+.analytics-header > * {
+  min-width: 0;
+}
+
+/* =========================================
+   SEARCH BARS
+========================================= */
+
+.client-search-bar,
+.contacts-search-bar,
+.sales-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.client-search-field,
+.contacts-search-field,
+.sales-search-field {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.client-search-input,
+.contacts-search-input,
+.sales-search-field input {
+  width: 100%;
+  min-width: 0;
+}
+
+.client-search-clear,
+.contacts-search-clear {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   MEDIUM SCREENS AND TABLETS
+========================================= */
+
+@media (max-width: 1050px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .employee-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sales-summary,
+  .analytics-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activities-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .analytics-main {
+    padding: 24px;
+  }
+}
+
+/* =========================================
+   TABLET AND SMALL LAPTOP
+========================================= */
+
+@media (max-width: 760px) {
+  /* Main page layout */
+
+  .dashboard,
+  .sales-page,
+  .activities-page,
+  .analytics-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Dashboard and contacts sidebar */
+
+  .sidebar,
+  .sales-sidebar,
+  .activities-sidebar,
+  .analytics-sidebar {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    min-height: auto !important;
+    height: auto;
+    padding: 18px;
+  }
+
+  .sidebar-brand,
+  .sales-brand,
+  .activities-brand,
+  .analytics-brand {
+    padding-bottom: 16px;
+  }
+
+  /* Navigation moves into rows */
+
+  .nav-list,
+  .sales-nav,
+  .activities-nav,
+  .analytics-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 7px;
+    width: 100%;
+  }
+
+  .nav-item,
+  .sales-nav a,
+  .activities-nav a,
+  .analytics-nav a {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .sidebar-user,
+  .sales-sidebar-bottom,
+  .activities-sidebar-bottom,
+  .analytics-sidebar-bottom {
+    margin-top: 16px;
+  }
+
+  .sales-sidebar-bottom,
+  .activities-sidebar-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* Main content */
+
+  .dashboard-main,
+  .sales-main,
+  .activities-main,
+  .analytics-main {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 16px;
+  }
+
+  .dashboard-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Headers */
+
+  .topbar,
+  .employees-header,
+  .sales-header,
+  .activities-header,
+  .analytics-header {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .sales-header,
+  .activities-header,
+  .analytics-header {
+    align-items: flex-start;
+  }
+
+  /* Forms and cards */
+
+  .employee-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contacts-form-grid,
+  .sales-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contacts-field-full,
+  .sales-form-actions {
+    grid-column: auto;
+  }
+
+  .sales-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activities-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Pipeline remains horizontally scrollable */
+
+  .sales-pipeline {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(220px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sales-column {
+    min-width: 220px;
+  }
+
+  /* Analytics charts */
+
+  .analytics-chart,
+  .analytics-pie-chart {
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   MOBILE PHONES
+========================================= */
+
+@media (max-width: 480px) {
+  .sidebar,
+  .sales-sidebar,
+  .activities-sidebar,
+  .analytics-sidebar {
+    padding: 14px;
+  }
+
+  .dashboard-main,
+  .sales-main,
+  .activities-main,
+  .analytics-main {
+    padding: 16px 12px;
+  }
+
+  .topbar,
+  .sales-header,
+  .activities-header,
+  .analytics-header {
+    align-items: flex-start;
+  }
+
+  .topbar-title h1,
+  .sales-header h1,
+  .activities-header h1,
+  .analytics-header h1 {
+    overflow-wrap: anywhere;
+    font-size: clamp(22px, 7vw, 29px);
+  }
+
+  .dashboard-cards,
+  .sales-summary,
+  .analytics-metrics,
+  .activities-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .info-card,
+  .employee-form-card,
+  .employee-list-card,
+  .contacts-form-card,
+  .contacts-list-card,
+  .sales-form-card,
+  .sales-directory,
+  .activities-card,
+  .analytics-panel {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .employee-table,
+  .contacts-table,
+  .sales-table,
+  .analytics-table {
+    min-width: 560px;
+  }
+
+  .client-search-bar,
+  .contacts-search-bar,
+  .sales-filters {
+    align-items: stretch;
+  }
+
+  .client-search-field,
+  .contacts-search-field,
+  .sales-search-field {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .client-search-clear,
+  .contacts-search-clear,
+  .sales-filters > button {
+    align-self: flex-start;
+  }
+
+  .employee-actions,
+  .contact-actions,
+  .sales-deal-actions {
+    flex-wrap: wrap;
+  }
+
+  .employee-primary-button,
+  .contacts-primary-button,
+  .sales-primary-button {
+    max-width: 100%;
+  }
+
+  .analytics-panel {
+    padding: 15px;
+  }
+}
+
+/* =========================================
+   VERY SMALL SCREENS
+========================================= */
+
+@media (max-width: 340px) {
+  .nav-list,
+  .sales-nav,
+  .activities-nav,
+  .analytics-nav {
+    gap: 5px;
+  }
+
+  .nav-item,
+  .sales-nav a,
+  .activities-nav a,
+  .analytics-nav a {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .dashboard-main,
+  .sales-main,
+  .activities-main,
+  .analytics-main {
+    padding: 12px 8px;
+  }
+
+  .employee-form-card,
+  .employee-list-card,
+  .contacts-form-card,
+  .contacts-list-card,
+  .sales-form-card,
+  .sales-directory,
+  .activities-card,
+  .analytics-panel {
+    padding: 12px;
+  }
+}
